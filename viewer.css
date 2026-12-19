@@ -162,3 +162,10 @@ td:first-child,th:first-child{text-align:left}
 dialog{width:min(530px,94vw)}
 dialog a+a{margin-top:8px}
 @media(max-width:640px){.switcher{gap:8px;font-size:12px}#mode{padding-left:8px}#position{min-width:50px}.arrows button{padding:4px}#facts b{font-size:16px}#facts small{font-size:11px}}
+.setLink{background:var(--pale);color:var(--green);font-weight:600;font-size:13px;border:1px solid #bae5da}
+.setLink:hover{background:#d4f0e9}
+#extraNote{display:none}
+html[data-set=extra] #extraNote{display:block;margin:0 0 14px;padding:9px 13px;border-radius:8px;background:#fff3d8;border:1px solid #ebd9b0;color:#774802;font-size:13px;font-weight:600}
+@media(max-width:1060px){header:has(.setLink) #totals{display:none}}
+@media(max-width:650px){header:has(.setLink) .brandSub{display:none}.setLink{font-size:12px;padding:6px}html[data-set=extra] #extraNote{font-size:12px}}
+@media(max-width:360px){header:has(.setLink) .brand svg{display:none}}

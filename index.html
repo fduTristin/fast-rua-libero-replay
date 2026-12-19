@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-set="validation">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fast-RUA · LIBERO 轨迹回放</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="viewer.css?v=rua-d73e5b2dcaa2">
-<script defer src="viewer.js?v=rua-d73e5b2dcaa2"></script>
+<link rel="stylesheet" href="viewer.css?v=rua-817a9b17de4e">
+<script defer src="viewer.js?v=rua-817a9b17de4e"></script>
 </head>
 <body>
 <header>
@@ -14,6 +14,7 @@
   <div class="brand"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b7868"/><path d="M10 25H6m2-1 5-10 9-4 4 6m-3 0 3 3 3-3" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="14" r="3.2" stroke="#fff" fill="#0b7868" stroke-width="2"/><circle cx="22" cy="10" r="2.5" fill="#bdffcb"/></svg>Fast-RUA</div>
   <span class="brandSub">LIBERO 轨迹回放</span>
   <div class="grow"></div><span id="totals"></span>
+  
   <button id="overview" class="outlined" data-icon="chart">数据概览</button>
 </header>
 <div id="shade" hidden></div>
@@ -28,6 +29,7 @@
 </aside>
 <main>
   <div id="error" role="alert" hidden></div>
+  <p id="extraNote">补跑展示 · 初态 0–39　这些轨迹单独统计，未计入验证集。</p>
   <div class="row meta"><span id="taskID"></span><span class="success" data-icon="check">成功</span><div class="grow"></div><button id="share" data-icon="share">复制链接</button></div>
   <h1 id="title">正在载入轨迹…</h1>
   <p id="instruction" lang="en"></p>
@@ -75,6 +77,6 @@
   </div>
 </main>
 </div>
-<dialog id="stats"><div class="row"><h2>数据概览</h2><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="summary"></div><a href="success.csv?v=rua-d73e5b2dcaa2" download data-icon="download">下载成功轨迹 CSV</a><a href="turns.csv?v=rua-d73e5b2dcaa2" download data-icon="download">下载逐轮 token 和耗时 CSV</a></dialog>
+<dialog id="stats"><div class="row"><h2>数据概览</h2><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="summary"></div><a href="success.csv?v=rua-817a9b17de4e" download data-icon="download">下载成功轨迹 CSV</a><a href="turns.csv?v=rua-817a9b17de4e" download data-icon="download">下载逐轮 token 和耗时 CSV</a></dialog>
 </body>
 </html>

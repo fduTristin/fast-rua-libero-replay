@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const video=$('video');
+const extra=document.documentElement.dataset.set==='extra';
 const icons={
  wave:'M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4',
  menu:'M3 6h18M3 12h18M3 18h18',close:'M6 6l12 12M6 18L18 6',chart:'M4 20V9h3v11zM11 20V4h3v16zM18 20v-7h3v7z',
@@ -100,7 +101,7 @@ async function choose(id,n=0,mode=tab,at){
  $('title').textContent=title(run);$('instruction').textContent=run.instruction;
  document.title=title(run)+' · Fast-RUA 回放';
  $('trial').textContent='初始状态 '+pad(run.trial);
- $('mode').textContent=run.mode==='solo'?'单条计时 · TP 2':'并发采集 · TP 2';
+ $('mode').textContent=extra?'补跑展示 · TP 2':run.mode==='solo'?'单条计时 · TP 2':'并发采集 · TP 2';
  $('facts').innerHTML=[['控制步数',run.steps],['动作轮数',run.moves],['tokens / 动作',run.avg_decision.toFixed(1)],['本条耗时',run.duration.toFixed(1)+' s']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  if(!same)renderLibrary(true);else position();
  history.replaceState(null,'','#'+run.id+(n?'/'+n:''));
@@ -373,7 +374,7 @@ document.onkeydown=e=>{
  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();$('play').click()}
 };
 async function init(){
- const res=await fetch('catalog.json?v=rua-d73e5b2dcaa2');
+ const res=await fetch('catalog.json?v=rua-817a9b17de4e');
  runs=await res.json();
  const rows=[],missing=[];
  const sum=(list,k)=>list.reduce((n,r)=>n+r[k],0);
@@ -384,18 +385,20 @@ async function init(){
   let count=0;
   for(let i=0;i<10;i++){
    const g=list.filter(r=>r.task===i);
-   if(g.length){groups.push(g);count++}else missing.push(name+' #'+pad(i));
+   if(g.length){groups.push(g);count++}else if(!extra)missing.push(name+' #'+pad(i));
   }
-  rows.push(`<tr><td>${name}</td><td>${count} / 10</td><td>${avg(list,'decision_tokens','moves')}</td><td>${avg(list.filter(r=>r.mode==='solo'),'duration')}</td></tr>`);
+  if(extra){
+   if(count)rows.push(`<tr><td>${name}</td><td>${count}</td><td>${avg(list,'decision_tokens','moves')}</td><td>${sum(list,'moves')}</td></tr>`);
+  }else rows.push(`<tr><td>${name}</td><td>${count} / 10</td><td>${avg(list,'decision_tokens','moves')}</td><td>${avg(list.filter(r=>r.mode==='solo'),'duration')}</td></tr>`);
  }
  runs=groups.flat();
- $('totals').innerHTML=`<b>${runs.length}</b> 条成功轨迹　·　覆盖 <b>${groups.length} / 40</b> 个任务`;
+ $('totals').innerHTML=extra?`<b>${runs.length}</b> 条补跑成功轨迹　·　初态 0–39`:`<b>${runs.length}</b> 条成功轨迹　·　验证集 <b>${groups.length} / 40</b> 个任务`;
  $('summary').innerHTML=`<p>Fast-RUA-27B-RL · A800 80 GB × 2 · vLLM · BF16</p>
- <table><thead><tr><th>套件</th><th>覆盖</th><th>tokens / 动作</th><th>单条 / s</th></tr></thead><tbody>${rows.join('')}</tbody>
- <tfoot><tr><th>合计</th><th>${runs.length} / 40</th><th>${avg(runs,'decision_tokens','moves')}</th><th>${avg(solo,'duration')}</th></tr></tfoot></table>
+ <table><thead><tr><th>套件</th><th>${extra?'补跑成功':'覆盖'}</th><th>tokens / 动作</th><th>${extra?'动作轮数':'单条 / s'}</th></tr></thead><tbody>${rows.join('')}</tbody>
+ <tfoot><tr><th>合计</th><th>${runs.length}${extra?'':' / 40'}</th><th>${avg(runs,'decision_tokens','moves')}</th><th>${extra?sum(runs,'moves'):avg(solo,'duration')}</th></tr></tfoot></table>
  <p>每个任务保留一次成功。共 ${sum(runs,'moves')} 个动作轮，每轮以推进模拟器的模型回复结束，包含此前的感知与计算轮。</p>
  <p>共 ${sum(runs,'turns')} 次模型回复，每次平均 ${avg(runs,'tokens','turns')} 个 token，含工具与格式。其中 ${sum(runs,'replies_with_text')} 次在调用工具前输出文字，平均每个动作轮 ${(sum(runs,'visible_text_tokens')/sum(runs,'moves')).toFixed(2)} 个文字 token。独立思考模式关闭。</p>
- <p>单条耗时仅对独占运行的 ${solo.length} 条成功取均值。包含环境初始化、推理和执行，模型与感知服务已启动。按成功筛选的覆盖率不能当作评测成功率。</p>${missing.length?'<b>尚无成功轨迹</b><p>'+missing.join('、')+'</p>':''}`;
+ <p>${extra?'补跑只覆盖验证初态 40–49 未成功的任务。此页数据和下载文件均只含初态 0–39 的成功示例，未计入验证统计。':`单条耗时仅对独占运行的 ${solo.length} 条成功取均值。包含环境初始化、推理和执行，模型与感知服务已启动。验证初态为 40–49，覆盖率不能当作评测成功率。`}</p>${missing.length?'<b>验证集中尚无成功轨迹</b><p>'+missing.join('、')+'</p>':''}`;
  route();
 }
 init().catch(()=>error('无法读取轨迹清单，请通过 HTTP 打开站点并刷新。'));
