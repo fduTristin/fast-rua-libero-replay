@@ -1,0 +1,135 @@
+{
+  "all": {
+    "n": 33,
+    "replies": 255,
+    "moves": 158,
+    "steps": 5943,
+    "completion": 26144,
+    "prefix": 29,
+    "reported_reasoning": 0,
+    "per_reply": 102.52549019607844,
+    "prefix_per_reply": 0.11372549019607843,
+    "per_decision": 165.46835443037975,
+    "per_move_reply": 106.63924050632912,
+    "prefix_per_decision": 0.18354430379746836,
+    "raw_prefix_per_move_reply": 0.18354430379746836,
+    "solo_n": 4,
+    "solo_mean": 36.00415925,
+    "solo_median": 32.2491775,
+    "solo_wall": [
+      31.308157,
+      27.534612,
+      33.190198,
+      51.98367
+    ],
+    "solo_model_s": [
+      18.24,
+      13.67,
+      21.53,
+      37.19
+    ],
+    "solo_model_mean_s": 22.6575
+  },
+  "suites": {
+    "libero_spatial": {
+      "n": 8,
+      "replies": 53,
+      "moves": 33,
+      "steps": 1265,
+      "completion": 5326,
+      "prefix": 0,
+      "reported_reasoning": 0,
+      "per_reply": 100.49056603773585,
+      "prefix_per_reply": 0.0,
+      "per_decision": 161.3939393939394,
+      "per_move_reply": 107.6969696969697,
+      "prefix_per_decision": 0.0,
+      "raw_prefix_per_move_reply": 0.0,
+      "solo_n": 1,
+      "solo_mean": 31.308157,
+      "solo_median": 31.308157,
+      "solo_wall": [
+        31.308157
+      ],
+      "solo_model_s": [
+        18.24
+      ],
+      "solo_model_mean_s": 18.24
+    },
+    "libero_object": {
+      "n": 10,
+      "replies": 69,
+      "moves": 40,
+      "steps": 1515,
+      "completion": 6892,
+      "prefix": 0,
+      "reported_reasoning": 0,
+      "per_reply": 99.8840579710145,
+      "prefix_per_reply": 0.0,
+      "per_decision": 172.3,
+      "per_move_reply": 99.525,
+      "prefix_per_decision": 0.0,
+      "raw_prefix_per_move_reply": 0.0,
+      "solo_n": 1,
+      "solo_mean": 27.534612,
+      "solo_median": 27.534612,
+      "solo_wall": [
+        27.534612
+      ],
+      "solo_model_s": [
+        13.67
+      ],
+      "solo_model_mean_s": 13.67
+    },
+    "libero_goal": {
+      "n": 9,
+      "replies": 61,
+      "moves": 37,
+      "steps": 1172,
+      "completion": 5991,
+      "prefix": 0,
+      "reported_reasoning": 0,
+      "per_reply": 98.21311475409836,
+      "prefix_per_reply": 0.0,
+      "per_decision": 161.9189189189189,
+      "per_move_reply": 99.37837837837837,
+      "prefix_per_decision": 0.0,
+      "raw_prefix_per_move_reply": 0.0,
+      "solo_n": 1,
+      "solo_mean": 33.190198,
+      "solo_median": 33.190198,
+      "solo_wall": [
+        33.190198
+      ],
+      "solo_model_s": [
+        21.53
+      ],
+      "solo_model_mean_s": 21.53
+    },
+    "libero_10": {
+      "n": 6,
+      "replies": 72,
+      "moves": 48,
+      "steps": 1991,
+      "completion": 7935,
+      "prefix": 29,
+      "reported_reasoning": 0,
+      "per_reply": 110.20833333333333,
+      "prefix_per_reply": 0.4027777777777778,
+      "per_decision": 165.3125,
+      "per_move_reply": 117.4375,
+      "prefix_per_decision": 0.6041666666666666,
+      "raw_prefix_per_move_reply": 0.6041666666666666,
+      "solo_n": 1,
+      "solo_mean": 51.98367,
+      "solo_median": 51.98367,
+      "solo_wall": [
+        51.98367
+      ],
+      "solo_model_s": [
+        37.19
+      ],
+      "solo_model_mean_s": 37.19
+    }
+  }
+}

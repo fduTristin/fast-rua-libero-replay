@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fast-RUA · LIBERO 轨迹回放</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="viewer.css?v=rua1">
+<script defer src="viewer.js?v=rua1"></script>
+</head>
+<body>
+<header>
+  <button id="menu" aria-label="选择任务" data-icon="menu"></button>
+  <div class="brand"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b7868"/><path d="M10 25H6m2-1 5-10 9-4 4 6m-3 0 3 3 3-3" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="14" r="3.2" stroke="#fff" fill="#0b7868" stroke-width="2"/><circle cx="22" cy="10" r="2.5" fill="#bdffcb"/></svg>Fast-RUA</div>
+  <span class="brandSub">LIBERO 轨迹回放</span>
+  <div class="grow"></div><span id="totals"></span>
+  <button id="overview" class="outlined" data-icon="chart">数据概览</button>
+</header>
+<div id="shade" hidden></div>
+<div class="shell">
+<aside id="library">
+  <div class="filters">
+    <div class="row"><h2>任务库 <span id="count"></span></h2><button id="closeLib" data-icon="close" aria-label="关闭任务库"></button></div>
+    <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索任务、物体或编号" aria-label="搜索任务、物体或编号"><kbd>/</kbd></label>
+    <nav id="suites" aria-label="任务套件"></nav>
+  </div>
+  <div id="tasks"></div>
+</aside>
+<main>
+  <div id="error" role="alert" hidden></div>
+  <div class="row meta"><span id="taskID"></span><span class="success" data-icon="check">成功</span><div class="grow"></div><button id="share" data-icon="share">复制链接</button></div>
+  <h1 id="title">正在载入轨迹…</h1>
+  <p id="instruction" lang="en"></p>
+  <div class="row switcher"><b id="trial"></b><span id="mode"></span><div class="grow"></div><div class="arrows"><button id="prev" data-icon="left" title="上个任务" aria-label="上个任务"></button><span id="position"></span><button id="next" data-icon="right" title="下个任务" aria-label="下个任务"></button></div></div>
+  <div class="workspace">
+    <div class="screen">
+      <section id="player">
+        <div class="row bar"><b data-icon="video">相机回放</b><div class="grow"></div><div id="views"><button data-view="both" class="on">双视角</button><button data-view="main">主相机</button><button data-view="wrist">腕部</button></div></div>
+        <div id="canvas" data-view="both">
+          <video id="video" playsinline muted preload="auto" aria-label="机器人动作视频"></video>
+          <div class="label cam1">主相机</div><div class="label cam2">腕部相机</div>
+          <button id="center" data-icon="play" aria-label="播放"></button>
+        </div>
+        <div class="controls">
+          <div class="rail"><div id="marks"></div><input type="range" id="scrub" min="0" max="100" step="0.001" value="0" aria-label="播放进度"></div>
+          <div class="row transport">
+            <button id="back" data-icon="back" title="上一轮 (←)" aria-label="上一轮"></button>
+            <button id="play" data-icon="play" title="播放或暂停 (空格)" aria-label="播放或暂停"></button>
+            <button id="forward" data-icon="forward" title="下一轮 (→)" aria-label="下一轮"></button>
+            <span id="clock"></span><div class="grow"></div>
+            <button id="loop" data-icon="loop" title="循环播放" aria-label="循环播放" aria-pressed="false"></button>
+            <select id="speed" title="播放速度" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <button id="full" data-icon="full" title="全屏" aria-label="全屏"></button>
+          </div>
+        </div>
+      </section>
+      <div class="facts" id="facts"></div>
+      <p id="fastHint" class="hint" data-icon="info">20 Hz 动作回放，跳过等待。点选右侧轮次可查看同一画面下的多轮决策。</p>
+      <p id="liveHint" class="hint" hidden data-icon="info">按实测耗时播放。模型每轮一次返回全部内容，等待时相机静止。</p>
+    </div>
+    <section class="record">
+      <div id="tabs" class="row"><button id="actions" class="on" data-icon="list">动作序列</button><button id="output" data-icon="text">模型输出</button><button id="live" data-icon="wave">采集时间</button></div>
+      <div class="row sub"><b id="roundInfo"></b><div class="grow"></div><button id="earlier" data-icon="left" aria-label="上一轮" title="上一轮"></button><button id="later" data-icon="right" aria-label="下一轮" title="下一轮"></button></div>
+      <div id="sequence"></div>
+      <div id="response" hidden></div>
+      <section id="stream" hidden>
+        <div class="row status"><strong id="phase"></strong><small id="progress"></small></div>
+        <div id="transcript" tabindex="0" aria-label="单轮输出记录"><p id="waiting"></p><pre id="partial"></pre></div>
+        <div class="row liveTools">
+          <button id="toText">跳到输出</button><button id="toAction">跳到动作</button>
+
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+</div>
+<dialog id="stats"><div class="row"><h2>数据概览</h2><button data-icon="close" aria-label="关闭" id="dismiss"></button></div><div id="summary"></div><a href="success.csv?v=rua1" download data-icon="download">下载成功轨迹 CSV</a><a href="turns.csv" download data-icon="download">下载逐轮 token 和耗时 CSV</a></dialog>
+</body>
+</html>
