@@ -279,11 +279,10 @@ function showText(){
  if(!turns[current]||lastKey===run.id+':'+current)return;
  lastKey=run.id+':'+current;
  const t=turns[current];
- const start=turns.slice(0,current).findLastIndex(x=>x.last>x.frame)+1;
- const cost=turns.slice(start,current+1).reduce((n,x)=>n+x.tokens,0);
- const note=t.last>t.frame?'本次动作共 '+cost+' tokens，推进 '+(t.last-t.frame)+' 步':'尚未执行动作，累计 '+cost+' tokens';
+ const cost=t.prior+t.tokens;
+ const note=t.last>t.frame?'动作前准备 '+t.prior+' + 本次回复 '+t.tokens+' = '+cost+' tokens':'尚未执行动作，累计 '+cost+' tokens';
  $('response').innerHTML=`<small>本轮输出 ${t.tokens} tokens · 等待 ${t.model_s.toFixed(2)} s</small>
- <div class="breakdown">工具前文字 ${t.prefix}　·　工具与格式 ${t.tokens-t.prefix}<br>${note}</div>
+ <div class="breakdown">工具前文字 ${t.visible}　·　工具与格式 ${t.tokens-t.visible}<br>${note}</div>
  <b>可见文字</b><pre id="thought"></pre><b>Python 动作代码</b><pre id="command"></pre><b>运行反馈</b><pre id="feedback"></pre>`;
  $('thought').textContent=t.text||'本轮直接调用工具';
  $('command').textContent=t.code||'本轮没有代码';
@@ -374,7 +373,7 @@ document.onkeydown=e=>{
  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();$('play').click()}
 };
 async function init(){
- const res=await fetch('catalog.json?v=rua1');
+ const res=await fetch('catalog.json?v=rua-d73e5b2dcaa2');
  runs=await res.json();
  const rows=[],missing=[];
  const sum=(list,k)=>list.reduce((n,r)=>n+r[k],0);
@@ -395,7 +394,7 @@ async function init(){
  <table><thead><tr><th>套件</th><th>覆盖</th><th>tokens / 动作</th><th>单条 / s</th></tr></thead><tbody>${rows.join('')}</tbody>
  <tfoot><tr><th>合计</th><th>${runs.length} / 40</th><th>${avg(runs,'decision_tokens','moves')}</th><th>${avg(solo,'duration')}</th></tr></tfoot></table>
  <p>每个任务保留一次成功。共 ${sum(runs,'moves')} 个动作轮，每轮以推进模拟器的模型回复结束，包含此前的感知与计算轮。</p>
- <p>每次模型回复平均 ${avg(runs,'tokens','turns')} 个 token，含工具与格式。每个动作轮平均有 ${avg(runs,'prefix_tokens','moves')} 个工具调用前的文字 token。模型未启用独立思考模式。</p>
+ <p>共 ${sum(runs,'turns')} 次模型回复，每次平均 ${avg(runs,'tokens','turns')} 个 token，含工具与格式。其中 ${sum(runs,'replies_with_text')} 次在调用工具前输出文字，平均每个动作轮 ${(sum(runs,'visible_text_tokens')/sum(runs,'moves')).toFixed(2)} 个文字 token。独立思考模式关闭。</p>
  <p>单条耗时仅对独占运行的 ${solo.length} 条成功取均值。包含环境初始化、推理和执行，模型与感知服务已启动。按成功筛选的覆盖率不能当作评测成功率。</p>${missing.length?'<b>尚无成功轨迹</b><p>'+missing.join('、')+'</p>':''}`;
  route();
 }
